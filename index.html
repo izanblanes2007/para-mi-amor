@@ -1,743 +1,1262 @@
-```html
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#210b2b">
-<title>Nos 3 mois ensemble 💗</title>
+<meta name="theme-color" content="#f8e7f4">
+<title>Para alguien especial 💗</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #ff9dcc;
-  --light: #ffe0ef;
-  --purple: #35113f;
-  --dark: #16071e;
+    --pink: #f5b8d7;
+    --purple: #a78bda;
+    --dark: #533c69;
+    --white: #fffaff;
+    --text: #684f73;
 }
 
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: white;
-  background:
-    radial-gradient(ellipse at top, #64205e 0%, transparent 55%),
-    linear-gradient(145deg, #16071e, #321035 55%, #641b53);
-  overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#fff1f8,#f5eaff,#fff5fa);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
 button {
-  font: inherit;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: none;
 }
 
-.hidden {
-  display: none !important;
+section {
+    padding: 85px 20px;
+    position: relative;
 }
 
-#particles {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
+.container {
+    max-width: 1000px;
+    margin: auto;
 }
 
-.particle {
-  position: absolute;
-  bottom: -45px;
-  animation: floatHeart linear forwards;
-  opacity: 0.8;
-  user-select: none;
+.script {
+    font-family: 'Great Vibes', cursive;
 }
 
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateY(-115vh) rotate(300deg);
-    opacity: 0;
-  }
-}
-
-.page {
-  position: relative;
-  z-index: 1;
-  width: min(92%, 760px);
-  margin: 35px auto;
-  padding: 25px;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 25px;
-  background: rgba(24, 7, 30, .86);
-  box-shadow: 0 0 40px rgba(255, 105, 190, .12);
-  backdrop-filter: blur(8px);
-  text-align: center;
-}
-
-h1 {
-  color: var(--pink);
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  line-height: 1.2;
-  margin: 12px 0;
-}
-
-h2 {
-  color: #ffc4e1;
-  margin-top: 0;
-}
-
-p {
-  line-height: 1.75;
+.heading {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: clamp(30px,5vw,43px);
+    color: var(--dark);
+    margin-bottom: 15px;
 }
 
 .subtitle {
-  color: #ffe2f0;
-  font-size: 1.08rem;
+    text-align: center;
+    font-size: 14px;
+    color: #947a9c;
+    margin-bottom: 40px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg,#d86ba8,#9270c8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 35px;
+    background: linear-gradient(120deg,#ed9ec7,#aa8cdb);
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 8px 25px #d89acb55;
+    transition: .3s;
+    margin: 8px 4px;
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px #bd83c966;
+}
+
+.btn:active {
+    transform: scale(.96);
 }
 
 .card {
-  margin: 24px 0;
-  padding: 22px;
-  background: rgba(255,255,255,.055);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 20px;
+    background: #ffffffb9;
+    backdrop-filter: blur(15px);
+    border: 1px solid #ffffff;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 12px 40px #bd9bc322;
 }
 
-.primary-btn,
-.action-btn {
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 30px;
-  padding: 12px 20px;
-  margin: 6px;
-  cursor: pointer;
-  color: #4b123b;
-  background: linear-gradient(135deg, #ffe0ef, #ff91c8);
-  font-weight: 700;
-  box-shadow: 0 5px 18px rgba(255, 100, 190, .12);
-  transition: transform .2s, box-shadow .2s;
+/* INTRO */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg,#f9d9eb,#e9dafa,#fff0f8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity .8s, visibility .8s;
 }
 
-.primary-btn {
-  padding: 15px 25px;
-  font-size: 1.05rem;
+#intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
-.primary-btn:hover,
-.action-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 22px rgba(255, 100, 190, .3);
+.intro-content {
+    max-width: 600px;
+    animation: appear 1.5s ease;
 }
 
-.primary-btn:active,
-.action-btn:active {
-  transform: scale(.96);
+.intro-heart {
+    font-size: 75px;
+    animation: heartbeat 1.5s infinite;
 }
 
-button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
+.intro-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px,10vw,80px);
+    color: #a65c9b;
+    margin: 15px 0;
 }
 
-.welcome-content {
-  padding: 35px 8px;
+.intro-content p {
+    margin-bottom: 25px;
+    color: #87658e;
 }
 
-.big-heart {
-  font-size: 5rem;
-  animation: heartbeat 1.3s infinite;
+/* HERO */
+
+.hero {
+    min-height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 40%,#fff 0%,#fce5f2 45%,#eae0fa 100%);
+    padding: 40px 20px;
 }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.12); }
+.hero-content {
+    max-width: 750px;
+    animation: appear 1.5s ease;
 }
+
+.hero-small {
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #ac76ad;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px,12vw,105px);
+    color: #a65b9a;
+    margin: 20px 0;
+    font-weight: normal;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 2;
+    max-width: 540px;
+    margin: auto;
+    color: #806b89;
+}
+
+.scroll-down {
+    margin-top: 55px;
+    font-size: 25px;
+    animation: bounce 2s infinite;
+}
+
+/* CARTA */
 
 .letter {
-  text-align: left;
-  color: #fff0f7;
-  line-height: 2;
-  white-space: pre-line;
-  font-size: 1.02rem;
+    max-width: 750px;
+    margin: auto;
+    background: #fffdfb;
+    padding: clamp(25px,6vw,55px);
+    border-radius: 8px 35px 8px 35px;
+    box-shadow: 0 15px 45px #a77aa322;
+    border: 1px solid #f6dce9;
+    position: relative;
 }
 
-.surprise-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px;
+.letter:before {
+    content: '♡';
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    color: #eab3d2;
 }
 
-#surprise {
-  margin-top: 18px;
-  padding: 20px;
-  border-radius: 16px;
-  color: #ffe0ef;
-  background: rgba(255, 126, 195, .09);
-  border: 1px solid rgba(255, 157, 204, .22);
-  animation: appear .3s ease;
+.letter h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #bc73a9;
+    margin-bottom: 20px;
 }
 
-#surprise p {
-  margin-bottom: 0;
+.letter p {
+    line-height: 2.1;
+    font-size: 14px;
+    margin-bottom: 17px;
 }
 
-#phrase,
-#finalPhrase {
-  min-height: 35px;
-  margin: 18px 0;
-  color: #ffd0e7;
-  font-size: 1.1rem;
-  line-height: 1.8;
+.letter-sign {
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #b66ca9;
+    margin-top: 25px;
 }
 
-#game {
-  position: relative;
-  height: 260px;
-  overflow: hidden;
-  margin: 18px 0;
-  border: 1px solid rgba(255,255,255,.13);
-  border-radius: 18px;
-  background: rgba(255,255,255,.035);
+.message-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.message-box {
+    margin-top: 20px;
+    min-height: 70px;
+    text-align: center;
+    background: #fff0f8;
+    border-radius: 18px;
+    padding: 20px;
+    line-height: 1.8;
+    display: none;
+    animation: appear .5s ease;
+}
+
+/* FRASES */
+
+.phrase-card {
+    text-align: center;
+    padding: 45px 25px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.phrase {
+    font-family: 'Playfair Display',serif;
+    font-size: clamp(20px,4vw,27px);
+    line-height: 1.7;
+    color: #95629d;
+    min-height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MOMENTOS */
+
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.moment {
+    text-align: center;
+    transition: .4s;
+    padding: 30px 20px;
+}
+
+.moment:hover {
+    transform: translateY(-8px);
+}
+
+.moment .emoji {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.moment h3 {
+    font-family: 'Playfair Display',serif;
+    margin-bottom: 12px;
+    color: #a76eaa;
+}
+
+/* REGALOS */
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 20px;
+}
+
+.gift {
+    background: #fff;
+    border-radius: 22px;
+    padding: 25px 10px;
+    box-shadow: 0 8px 25px #bd9bc322;
+    transition: .3s;
+}
+
+.gift:hover {
+    transform: translateY(-7px) rotate(-2deg);
+}
+
+.gift span {
+    display: block;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.gift p {
+    color: #a36da1;
+    font-size: 13px;
+}
+
+/* JUEGOS */
+
+.game-card {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.game-card h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    color: #a56a9e;
+    margin-bottom: 12px;
+}
+
+.score {
+    font-size: 19px;
+    color: #ad68a8;
+    margin: 15px;
+    font-weight: 600;
+}
+
+#heartGame {
+    position: relative;
+    height: 280px;
+    background: linear-gradient(135deg,#fff0f7,#f1e8ff);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
 }
 
 .game-heart {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  font-size: 35px;
-  line-height: 1;
-  cursor: pointer;
-  animation: heartbeat .7s infinite alternate;
-  touch-action: manipulation;
+    position: absolute;
+    font-size: 35px;
+    background: transparent;
+    animation: heartbeat 1s infinite;
 }
 
 .game-heart:hover {
-  transform: scale(1.2);
-  box-shadow: none;
+    transform: scale(1.3);
 }
 
-#gameMessage {
-  color: #ffd0e7;
-  min-height: 30px;
+.quiz-question {
+    font-family: 'Playfair Display',serif;
+    font-size: 21px;
+    margin: 20px 0;
 }
 
-#score {
-  color: var(--pink);
-  font-weight: 800;
-  font-size: 1.2rem;
+.quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
-.footer {
-  color: #e9b9d7;
-  font-size: .9rem;
-  margin-top: 30px;
+.quiz-options button {
+    background: #f9e7f5;
+    color: #8c6495;
+    border-radius: 20px;
+    padding: 12px 18px;
+    transition: .3s;
+}
+
+.quiz-options button:hover {
+    background: #e9c5e6;
+    transform: scale(1.05);
+}
+
+.quiz-result {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+#final {
+    text-align: center;
+    background: linear-gradient(135deg,#f6ddec,#e8dafa,#fff0f8);
+    padding: 100px 20px;
+}
+
+#final h2 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(55px,10vw,85px);
+    color: #a75f9e;
+    margin-bottom: 20px;
+}
+
+#final p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
+    color: #a681aa;
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #39234488;
+    backdrop-filter: blur(6px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+    animation: appear .3s;
+}
+
+.modal-content {
+    background: #fff8fc;
+    padding: 40px 25px;
+    border-radius: 28px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 15px 50px #44234b44;
+}
+
+.modal-content .big-emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.modal-content h3 {
+    font-family: 'Great Vibes',cursive;
+    color: #ae69a4;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.8;
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .7;
+    animation: floatUp linear forwards;
+}
+
+.confetti {
+    position: fixed;
+    z-index: 2100;
+    pointer-events: none;
+    animation: confettiUp 2s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0) rotate(0deg);opacity:0}
+    15% {opacity:.7}
+    100% {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes heartbeat {
+    0%,100% {transform:scale(1)}
+    50% {transform:scale(1.13)}
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+    from {opacity:0;transform:translateY(20px)}
+    to {opacity:1;transform:translateY(0)}
 }
 
-@media (max-width: 500px) {
-  .page {
-    width: 94%;
-    margin: 15px auto;
-    padding: 16px;
-  }
-
-  .card {
-    padding: 17px;
-  }
-
-  .letter {
-    font-size: .98rem;
-  }
-
-  .action-btn {
-    padding: 11px 15px;
-  }
+@keyframes bounce {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(12px)}
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+@keyframes confettiUp {
+    0% {transform:translateY(0) scale(.5);opacity:1}
+    100% {transform:translateY(-250px) rotate(360deg) scale(1.5);opacity:0}
+}
+
+@media(max-width:600px) {
+    section {padding:65px 16px}
+    .card {padding:23px 17px}
+    .letter p {font-size:13px}
+    .btn {padding:12px 19px;font-size:12px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="particles" aria-hidden="true"></div>
+<!-- PANTALLA DE BIENVENIDA -->
 
-<!-- ÉCRAN D'ACCUEIL -->
-<section class="page" id="welcome">
-  <div class="welcome-content">
-    <div class="big-heart">💗</div>
+<div id="intro">
+    <div class="intro-content">
+        <div class="intro-heart">💗</div>
+        <h1>Una pequeña sorpresa...</h1>
+        <p>He preparado algo especial para ti. Espero que te guste tanto como a mí prepararlo. ✨</p>
+        <button class="btn" onclick="openWebsite()">Abrir mi sorpresa 💌</button>
+    </div>
+</div>
 
-    <h1>Joyeux 3 mois, mon amour !</h1>
+<!-- PORTADA -->
 
-    <p class="subtitle">
-      Trois mois de nous, de sourires, de tendresse et d'amour. 🥹💕
-    </p>
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-small">✧ Una página hecha con cariño ✧</div>
+        <h1>Para alguien especial</h1>
+        <p>
+            Hay personas que llegan sin avisar y consiguen hacer
+            que cualquier día sea un poquito más bonito.
+            Esta pequeña página es para una de ellas. 💗
+        </p>
+        <br>
+        <button class="btn" onclick="goTo('carta')">Descubre tu sorpresa ✨</button>
+        <div class="scroll-down">♡</div>
+    </div>
+</header>
 
-    <p>
-      J'ai préparé une petite surprise rien que pour toi.
-      Prends quelques instants pour découvrir tout ce que je veux te dire. 💌
-    </p>
+<!-- CARTA -->
 
-    <button class="primary-btn" id="openGiftBtn">
-      Ouvrir notre petit monde 💝
-    </button>
+<section id="carta">
+    <div class="container">
+        <h2 class="heading">Una pequeña carta 💌</h2>
+        <p class="subtitle">Unas palabras que quería dedicarte...</p>
 
-    <p>Je t'aime, mon cœur. ❤️</p>
-  </div>
+        <div class="letter">
+            <h3>Para ti...</h3>
+
+            <p>
+                No sé muy bien cómo empezar esta pequeña carta,
+                pero sí sé que quería hacer algo diferente para ti.
+                Algo que no fuera simplemente un mensaje más.
+            </p>
+
+            <p>
+                Ya sabes lo que pienso de ti, así que no voy a
+                repetirte mil veces lo mismo. Simplemente quiero
+                que sepas que me gusta conocerte, hablar contigo
+                y descubrir poco a poco todas esas pequeñas cosas
+                que te hacen ser tú.
+            </p>
+
+            <p>
+                Me encanta cuando conseguimos compartir un momento
+                bonito, cuando me haces sonreír sin darte cuenta
+                y cuando una conversación contigo consigue mejorar
+                mi día.
+            </p>
+
+            <p>
+                No sé qué nos deparará el futuro, pero me gustaría
+                seguir creando recuerdos, compartiendo risas y
+                disfrutando de esos pequeños momentos que a veces
+                terminan siendo los más especiales.
+            </p>
+
+            <p>
+                Así que disfruta de esta pequeña sorpresa.
+                La he preparado pensando en ti y espero que
+                consiga sacarte alguna sonrisa. 🥺
+            </p>
+
+            <div class="letter-sign">Con mucho cariño ♡</div>
+
+            <div class="message-buttons">
+                <button class="btn" onclick="letterMessage(0)">Un secreto 💌</button>
+                <button class="btn" onclick="letterMessage(1)">Para sonreír 😊</button>
+                <button class="btn" onclick="letterMessage(2)">Una sorpresa ✨</button>
+                <button class="btn" onclick="letterMessage(3)">¿Sabes qué? 💗</button>
+                <button class="btn" onclick="letterMessage(4)">Otra cosita 🥺</button>
+            </div>
+
+            <div class="message-box" id="letterMessage"></div>
+        </div>
+    </div>
 </section>
 
-<!-- CONTENU PRINCIPAL -->
-<main class="page hidden" id="main">
+<!-- FRASES -->
 
-  <h1>Pour toi, mon amour 💖</h1>
+<section id="frases">
+    <div class="container">
+        <h2 class="heading">Unas palabras para ti 💞</h2>
+        <p class="subtitle">Porque siempre hay algo bonito que decir...</p>
 
-  <p class="subtitle">
-    Trois mois ensemble, et tellement de belles choses à espérer. ♾️
-  </p>
-
-  <!-- PETIT CADEAU -->
-  <section class="card">
-    <h2>🎁 Ton petit cadeau</h2>
-
-    <p>
-      Avant de lire la suite, j'ai quelque chose à te dire...
-    </p>
-
-    <button class="action-btn" id="giftBtn">
-      Découvrir mon cadeau 🎀
-    </button>
-
-    <div id="giftMessage" class="hidden">
-      <p>
-        Si je pouvais t'offrir quelque chose aujourd'hui,
-        ce serait un câlin assez long pour te faire oublier
-        tous les kilomètres entre nous. 🫂💗
-      </p>
-      <p>Tu es un cadeau précieux dans ma vie. 💝</p>
+        <div class="card phrase-card">
+            <div class="phrase" id="phrase">
+                Pulsa el botón y descubre tu mensaje especial. 💗
+            </div>
+            <button class="btn" onclick="newPhrase()">Dime algo bonito ✨</button>
+        </div>
     </div>
-  </section>
+</section>
 
-  <!-- LETTRE -->
-  <section class="card" id="mainLetter">
-    <h2>💌 Ma lettre pour toi</h2>
+<!-- MOMENTOS -->
 
-    <div class="letter" id="letterText">Mon amour,
+<section id="momentos">
+    <div class="container">
+        <h2 class="heading">Pequeñas cosas especiales</h2>
+        <p class="subtitle">A veces los detalles más pequeños son los más bonitos.</p>
 
-Aujourd'hui, ça fait trois mois que nous sommes ensemble, et je voulais prendre le temps de te rappeler à quel point tu comptes pour moi. ❤️
+        <div class="moments-grid">
+            <div class="card moment">
+                <div class="emoji">😊</div>
+                <h3>Tu sonrisa</h3>
+                <p>Una de esas pequeñas cosas capaces de mejorar un día.</p>
+            </div>
 
-Même si des kilomètres nous séparent, tu as une place très spéciale dans mon cœur. Parfois, j'aimerais simplement pouvoir être près de toi, te prendre dans mes bras, te regarder dans les yeux et te dire tout ce que je ressens sans avoir besoin d'un écran entre nous.
+            <div class="card moment">
+                <div class="emoji">💬</div>
+                <h3>Nuestras charlas</h3>
+                <p>Es bonito encontrar a alguien con quien hablar de cualquier cosa.</p>
+            </div>
 
-Tu arrives à me faire sourire même à distance. Il y a des moments où je pense à toi sans raison particulière, juste parce que tu fais partie de mes pensées et que tu es devenue importante pour moi. 🥹💗
+            <div class="card moment">
+                <div class="emoji">✨</div>
+                <h3>Tu forma de ser</h3>
+                <p>Esas pequeñas cosas que te hacen diferente y especial.</p>
+            </div>
 
-Je sais que la distance n'est pas toujours facile. Il y a des moments où l'on aimerait être ensemble, partager des choses toutes simples et profiter l'un de l'autre sans devoir attendre. Mais j'espère qu'on pourra continuer à avancer ensemble, avec de la confiance, de la patience et de la tendresse.
-
-Merci pour ces trois mois, pour les souvenirs qu'on a déjà créés et pour ceux qui nous attendent encore. Je ne sais pas exactement ce que l'avenir nous réserve, mais j'espère sincèrement qu'il nous donnera de nombreuses occasions de nous retrouver et de vivre de beaux moments ensemble.
-
-J'aimerais qu'un jour, nous puissions célébrer notre histoire côte à côte, sans avoir à compter les kilomètres. Pouvoir te serrer dans mes bras et te montrer, autrement qu'avec des messages, tout l'amour que j'ai pour toi. 💋
-
-Joyeux trois mois, mon cœur. Ce n'est peut-être que le début de notre histoire, mais j'espère qu'il nous reste encore beaucoup de pages à écrire ensemble.
-
-Je t'aime très fort, mon amour. Merci d'être toi. 💖
-
-Pour toi, aujourd'hui et pour les beaux moments qui nous attendent. 💌</div>
-
-    <button class="action-btn" id="backLetterBtn">
-      Relire ma lettre 💌
-    </button>
-  </section>
-
-  <!-- SURPRISES -->
-  <section class="card">
-    <h2>🎀 Cinq petites surprises</h2>
-
-    <p>
-      Chaque bouton cache un message spécialement pour toi.
-      Choisis celui que tu veux découvrir ! 💕
-    </p>
-
-    <div class="surprise-buttons">
-      <button class="action-btn" id="loveBtn">💗 Mon amour</button>
-      <button class="action-btn" id="missBtn">🫂 Tu me manques</button>
-      <button class="action-btn" id="kissBtn">💋 Des bisous</button>
-      <button class="action-btn" id="secretBtn">🤫 Mon secret</button>
-      <button class="action-btn" id="hugBtn">💕 Un câlin</button>
+            <div class="card moment">
+                <div class="emoji">🌷</div>
+                <h3>Los recuerdos</h3>
+                <p>Ojalá tengamos muchos momentos bonitos que recordar.</p>
+            </div>
+        </div>
     </div>
+</section>
 
-    <div id="surprise" class="hidden" aria-live="polite"></div>
-  </section>
+<!-- REGALOS -->
 
-  <!-- PHRASES ALÉATOIRES -->
-  <section class="card">
-    <h2>💖 Un message pour toi</h2>
+<section id="regalos">
+    <div class="container">
+        <h2 class="heading">Hay regalos para ti 🎁</h2>
+        <p class="subtitle">Elige una cajita y descubre qué esconde.</p>
 
-    <p>
-      Appuie sur le bouton chaque fois que tu veux découvrir
-      une nouvelle petite phrase d'amour. 🥹
-    </p>
+        <div class="gifts">
+            <button class="gift" onclick="openGift(0)">
+                <span>🎁</span>
+                <p>Regalo número 1</p>
+            </button>
 
-    <button class="primary-btn" id="phraseBtn">
-      Dis-moi quelque chose de doux 🥰
-    </button>
+            <button class="gift" onclick="openGift(1)">
+                <span>🎀</span>
+                <p>Regalo número 2</p>
+            </button>
 
-    <div id="phrase" aria-live="polite">
-      Une petite phrase t'attend... 💌
+            <button class="gift" onclick="openGift(2)">
+                <span>💝</span>
+                <p>Regalo número 3</p>
+            </button>
+
+            <button class="gift" onclick="openGift(3)">
+                <span>🌸</span>
+                <p>Regalo número 4</p>
+            </button>
+        </div>
     </div>
-  </section>
+</section>
 
-  <!-- JEU DES DIX CŒURS -->
-  <section class="card">
-    <h2>🎮 Le jeu des 10 cœurs</h2>
+<!-- JUEGOS -->
 
-    <p>
-      Attrape les dix cœurs qui apparaissent dans la zone de jeu.
-      Chaque cœur attrapé te rapproche du message final ! 💘
-    </p>
+<section id="juegos">
+    <div class="container">
+        <h2 class="heading">¡Un ratito para jugar! 🎮</h2>
+        <p class="subtitle">Tres pequeñas sorpresas para divertirte.</p>
 
-    <p>
-      Cœurs attrapés :
-      <span id="score">0</span> / 10
-    </p>
+        <!-- JUEGO 1 -->
 
-    <div id="game" aria-label="Zone du jeu"></div>
+        <div class="card game-card">
+            <h3>❤️ Atrapa los corazones</h3>
+            <p>Consigue 10 corazones antes de que termine el tiempo.</p>
+            <div class="score">
+                Puntos: <span id="score">0</span> / 10
+            </div>
 
-    <p id="gameMessage" aria-live="polite">
-      Tu es prête, mon amour ? Lance le jeu ! 💗
-    </p>
+            <div id="heartGame">
+                <p id="gameInstruction" style="padding-top:115px;color:#b084b6">
+                    ¡Pulsa empezar para jugar! 💗
+                </p>
+            </div>
 
-    <button class="primary-btn" id="startGameBtn">
-      Commencer le jeu 🎮
-    </button>
+            <p id="gameTime" style="margin-top:12px">Tiempo: 20 segundos</p>
+            <button class="btn" id="startGame" onclick="startHeartGame()">Empezar juego 🎮</button>
+        </div>
 
-    <div id="gameReward" class="hidden">
-      <h2>🎉 Bravo, mon amour !</h2>
-      <p>
-        Tu as attrapé les dix cœurs ! 💖
-      </p>
-      <p>
-        Mais le plus important, c'est celui que je garde
-        pour toi dans mon cœur. Il est à toi, aujourd'hui
-        et pour tous les beaux moments qui nous attendent. 💋
-      </p>
+        <!-- JUEGO 2 -->
+
+        <div class="card game-card">
+            <h3>💗 ¿Cuánto me conoces?</h3>
+            <p>Un pequeño test de preguntas divertidas.</p>
+
+            <div id="quiz">
+                <div class="quiz-question" id="question">
+                    ¿Qué crees que me gusta más?
+                </div>
+
+                <div class="quiz-options" id="options">
+                    <button onclick="answerQuiz(0)">Hablar contigo 💬</button>
+                    <button onclick="answerQuiz(1)">Dormir 😴</button>
+                    <button onclick="answerQuiz(2)">Comer 🍕</button>
+                </div>
+
+                <div class="quiz-result" id="quizResult"></div>
+                <button class="btn" id="nextQuiz" onclick="nextQuestion()" style="display:none">Siguiente pregunta ➜</button>
+            </div>
+        </div>
+
+        <!-- JUEGO 3 -->
+
+        <div class="card game-card">
+            <h3>🎀 Elige tu destino</h3>
+            <p>Hay tres puertas. Cada una esconde una pequeña sorpresa.</p>
+
+            <div class="gifts">
+                <button class="gift" onclick="chooseDoor(0)">
+                    <span>🚪</span>
+                    <p>Puerta 1</p>
+                </button>
+
+                <button class="gift" onclick="chooseDoor(1)">
+                    <span>🚪</span>
+                    <p>Puerta 2</p>
+                </button>
+
+                <button class="gift" onclick="chooseDoor(2)">
+                    <span>🚪</span>
+                    <p>Puerta 3</p>
+                </button>
+            </div>
+        </div>
     </div>
-  </section>
+</section>
 
-  <!-- MESSAGE FINAL -->
-  <section class="card">
-    <h2>💝 Une dernière surprise</h2>
+<!-- FINAL -->
 
-    <p>
-      Avant de partir, j'ai encore quelques mots pour toi...
-    </p>
+<section id="final">
+    <div class="container">
+        <div style="font-size:60px;margin-bottom:20px">💗✨🌷</div>
+        <h2>Una última cosita...</h2>
 
-    <button class="primary-btn" id="finalBtn">
-      Ouvrir mon dernier message 💋
-    </button>
+        <p>
+            Y si has llegado hasta aquí, quiero que sepas que
+            esta pequeña página está hecha con muchísimo cariño.
+            Espero que hayas disfrutado de cada sorpresa y,
+            sobre todo, que te haya sacado alguna sonrisa.
+            Porque a veces no hace falta una gran ocasión
+            para hacer algo bonito por alguien especial. 💗
+        </p>
 
-    <div id="finalPhrase" aria-live="polite"></div>
-  </section>
+        <br>
+        <button class="btn" onclick="finalSurprise()">Una última sorpresa... 🎀</button>
+        <br><br>
+        <div class="script gradient-text" style="font-size:45px">Para ti, siempre una sonrisa ♡</div>
+    </div>
+</section>
 
-  <p class="footer">
-    Créé avec amour, spécialement pour toi. 💗✨
-    <br>
-    Joyeux trois mois à nous deux. 💞
-  </p>
+<footer>
+    Hecho con cariño y un poquito de magia 💗
+</footer>
 
-</main>
+<!-- VENTANA DE SORPRESAS -->
+
+<div class="modal" id="modal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+        <div class="big-emoji" id="modalEmoji">💗</div>
+        <h3 id="modalTitle">Una sorpresa</h3>
+        <p id="modalText"></p>
+        <button class="btn" onclick="closeModal()">Cerrar 💕</button>
+    </div>
+</div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  "use strict";
 
-  const $ = id => document.getElementById(id);
+/* FUNCIONES GENERALES */
 
-  // CŒURS FLOTTANTS
-  const particles = $("particles");
-  const emojis = ["💗", "💖", "💕", "❤️", "💘", "💞", "✨", "🌸"];
+function openWebsite() {
+    document.getElementById('intro').classList.add('hidden');
+    setTimeout(() => {
+        document.getElementById('carta').scrollIntoView({behavior:'smooth'});
+    },500);
+    burst(30);
+}
 
-  function createHeart() {
-    if (document.hidden) return;
+function goTo(id) {
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
 
-    const heart = document.createElement("span");
-    heart.className = "particle";
-    heart.textContent =
-      emojis[Math.floor(Math.random() * emojis.length)];
+function showModal(emoji,title,message) {
+    document.getElementById('modalEmoji').textContent = emoji;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = message;
+    document.getElementById('modal').classList.add('show');
+    burst(15);
+}
 
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (6 + Math.random() * 5) + "s";
+function closeModal() {
+    document.getElementById('modal').classList.remove('show');
+}
 
-    particles.appendChild(heart);
+function closeModalOutside(event) {
+    if(event.target.id === 'modal') closeModal();
+}
 
-    setTimeout(() => heart.remove(), 12000);
-  }
+/* MENSAJES DE LA CARTA */
 
-  setInterval(createHeart, 550);
-
-  function heartBurst() {
-    for (let i = 0; i < 8; i++) {
-      setTimeout(createHeart, i * 100);
-    }
-  }
-
-  // OUVRIR LA PAGE PRINCIPALE
-  $("openGiftBtn").addEventListener("click", function () {
-    $("welcome").classList.add("hidden");
-    $("main").classList.remove("hidden");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-
-    heartBurst();
-  });
-
-  // CADEAU
-  $("giftBtn").addEventListener("click", function () {
-    const message = $("giftMessage");
-    message.classList.toggle("hidden");
-
-    this.textContent = message.classList.contains("hidden")
-      ? "Découvrir mon cadeau 🎀"
-      : "Refermer mon cadeau 💝";
-
-    heartBurst();
-  });
-
-  // RETOUR À LA LETTRE
-  $("backLetterBtn").addEventListener("click", function () {
-    $("mainLetter").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-    heartBurst();
-  });
-
-  // MESSAGES DES SURPRISES
-  const surpriseMessages = {
-    loveBtn: [
-      "Tu es une personne très spéciale pour moi, et je suis heureux de partager ces trois mois avec toi. 💗",
-      "Si je pouvais faire un vœu aujourd'hui, ce serait de te voir sourire juste devant moi. 💖",
-      "Merci d'être entrée dans ma vie et d'y avoir apporté de si beaux moments. 🌸"
+const letterMessages = [
+    [
+        "Un secreto: aunque esta página tenga muchos corazones, ninguno representa lo bien que me cae hablar contigo. 💗",
+        "Otro secreto: preparar esta página me ha llevado un ratito, pero ha merecido la pena. 🥺",
+        "Pssst... hay alguien que está detrás de esta pantalla y que quería hacerte sonreír. 🙈"
     ],
-
-    missBtn: [
-      "Tu me manques dans les petits moments comme dans les grands. J'ai hâte de te retrouver. 🫂",
-      "Parfois, j'aimerais pouvoir traverser tous ces kilomètres juste pour te faire un câlin. 💗",
-      "La distance est grande, mais tu gardes une place toute particulière dans mon cœur. 🌍❤️"
+    [
+        "Si estás sonriendo ahora mismo, misión cumplida. 😊💗",
+        "Te regalo una sonrisa virtual de las grandes. ¡Espero que te llegue! 🌷",
+        "Recuerda que hay días bonitos y personas que los hacen todavía mejores. ✨"
     ],
-
-    kissBtn: [
-      "Je t'envoie mille bisous, un câlin géant et toute ma tendresse ! 💋💋💋",
-      "Prépare-toi : cette surprise contient une quantité illimitée de bisous. 😘💞",
-      "Un bisou pour ton sourire, un pour tes yeux et mille autres juste parce que c'est toi. 💋"
+    [
+        "¡Sorpresa! Te acabas de ganar un montón de corazones virtuales. 💗💗💗",
+        "Este mensaje viene acompañado de un abrazo virtual y mucha buena energía. 🧸",
+        "No hay que esperar a una fecha especial para tener un detalle bonito. 🎀"
     ],
-
-    secretBtn: [
-      "Mon secret ? Je souris parfois en pensant à toi sans même m'en rendre compte. 🤫💕",
-      "J'aimerais que notre histoire nous offre encore beaucoup de beaux souvenirs. 💌",
-      "Si tu pouvais lire mes pensées à certains moments, tu y trouverais sûrement ton prénom. 💖"
+    [
+        "¿Sabes qué? Me gusta tu forma de ser. Y eso no se encuentra todos los días. 💕",
+        "¿Sabes qué? A veces una conversación sencilla puede convertirse en mi parte favorita del día. 💬",
+        "¿Sabes qué? Eres una persona con la que merece la pena seguir compartiendo momentos. 🌸"
     ],
-
-    hugBtn: [
-      "Imagine que je suis près de toi et que je te prends doucement dans mes bras. 🫂💗",
-      "Je t'envoie le câlin le plus doux du monde, même à travers tous ces kilomètres. 💕",
-      "Un câlin virtuel aujourd'hui, et j'espère un vrai câlin un jour. ❤️"
+    [
+        "Y otra cosita: gracias por ser tú. Nunca pierdas esa esencia tan tuya. 🥺",
+        "Te mando una lluvia de corazones porque sí. 💗",
+        "Ojalá hoy tengas un día tan bonito como la sonrisa que espero que tengas ahora. 🌷"
     ]
-  };
+];
 
-  function showSurprise(message) {
-    const box = $("surprise");
+let lastLetter = {};
 
-    box.replaceChildren();
-    box.classList.remove("hidden");
+function letterMessage(index) {
+    const list = letterMessages[index];
+    let choice = Math.floor(Math.random()*list.length);
 
-    const text = document.createElement("p");
-    text.textContent = message;
+    while(list.length > 1 && choice === lastLetter[index]) {
+        choice = Math.floor(Math.random()*list.length);
+    }
 
-    const icon = document.createElement("div");
-    icon.textContent = "💖";
-    icon.style.fontSize = "2.5rem";
+    lastLetter[index] = choice;
 
-    box.append(icon, text);
-    heartBurst();
-  }
+    const box = document.getElementById('letterMessage');
+    box.style.display = 'block';
+    box.textContent = list[choice] + " 💗";
 
-  Object.keys(surpriseMessages).forEach(function (buttonId) {
-    $(buttonId).addEventListener("click", function () {
-      const messages = surpriseMessages[buttonId];
-      const message =
-        messages[Math.floor(Math.random() * messages.length)];
+    burst(12);
+}
 
-      showSurprise(message);
-    });
-  });
+/* FRASES ALEATORIAS */
 
-  // PHRASES ALÉATOIRES
-  const phrases = [
-    "Tu es l'une des plus belles choses qui me soient arrivées. 💗",
-    "Même à distance, tu arrives à rendre mes journées plus belles. ☀️",
-    "J'aimerais pouvoir te serrer dans mes bras en ce moment même. 🫂",
-    "Trois mois ensemble, et j'espère encore beaucoup d'autres. ♾️",
-    "Tu mérites tout le bonheur et toute la tendresse du monde. 💖",
-    "Un jour, j'espère que nous n'aurons plus de kilomètres entre nous. 🌍",
-    "Mon endroit préféré serait n'importe où, tant que tu es avec moi. 💕",
-    "Je t'envoie un petit sourire et mille bisous. 😘",
-    "Merci pour ces trois mois, mon amour. 💌",
-    "Je suis heureux que nos chemins se soient croisés. 🌸",
-    "Si je pouvais remonter le temps, je voudrais encore te rencontrer. 💘",
-    "Tu as une place spéciale dans mon cœur. ❤️",
-    "J'ai hâte de créer encore plus de souvenirs avec toi. 📖",
-    "Tu me fais sourire même quand tu es loin de moi. 🥹",
-    "Joyeux trois mois, ma princesse ! 👑💗",
-    "J'espère que tu ressens tout l'amour que je t'envoie. 💞",
-    "Chaque petit moment partagé avec toi compte pour moi. 💖",
-    "Je t'envoie le plus gros câlin du monde. 🫂",
-    "Notre histoire est encore jeune, et j'espère qu'elle sera belle. 💌",
-    "Je t'aime fort, mon amour. 💋"
-  ];
+const phrases = [
+    "Hay personas que hacen especial hasta el momento más sencillo. 💗",
+    "Tu sonrisa es uno de esos pequeños detalles que alegran el día.",
+    "Qué bonito es coincidir con personas que transmiten cosas buenas. 🌷",
+    "No hace falta hacer grandes cosas para crear recuerdos preciosos.",
+    "Hay conversaciones que no quieres que terminen. 💬",
+    "Algunas personas tienen una forma especial de iluminar los días. ✨",
+    "Espero que nunca te falten motivos para sonreír.",
+    "Eres más especial de lo que seguramente imaginas. 💕",
+    "A veces lo inesperado termina siendo lo más bonito.",
+    "Las mejores cosas suelen empezar con pequeños momentos.",
+    "Que nunca te falte ilusión para descubrir cosas nuevas. 🌸",
+    "Una sonrisa tuya puede cambiar el ambiente de un día.",
+    "Qué suerte encontrar personas con las que ser uno mismo.",
+    "Los detalles pequeños también pueden significar muchísimo.",
+    "Ojalá tengas mil razones para ser feliz.",
+    "Hay personas que simplemente tienen algo diferente. 💗",
+    "No todos los días se conoce a alguien que consigue sacarte una sonrisa.",
+    "Lo bonito no siempre necesita una explicación.",
+    "Sigue siendo tú, porque eso ya tiene algo especial.",
+    "Un pequeño detalle para recordarte que alguien piensa en ti. 🎀"
+];
 
-  let previousPhrase = -1;
+let lastPhrase = -1;
 
-  $("phraseBtn").addEventListener("click", function () {
-    let index;
+function newPhrase() {
+    let n = Math.floor(Math.random()*phrases.length);
 
-    do {
-      index = Math.floor(Math.random() * phrases.length);
-    } while (index === previousPhrase);
+    while(n === lastPhrase) {
+        n = Math.floor(Math.random()*phrases.length);
+    }
 
-    previousPhrase = index;
-    $("phrase").textContent = phrases[index];
+    lastPhrase = n;
 
-    heartBurst();
-  });
+    const element = document.getElementById('phrase');
+    element.style.opacity = 0;
 
-  // JEU DES 10 CŒURS
-  let score = 0;
-  let gameActive = false;
+    setTimeout(() => {
+        element.textContent = phrases[n];
+        element.style.opacity = 1;
+    },250);
 
-  function spawnGameHeart() {
-    if (!gameActive) return;
+    burst(8);
+}
 
-    const game = $("game");
-    game.replaceChildren();
+/* REGALOS */
 
-    const heart = document.createElement("button");
-    heart.type = "button";
-    heart.className = "game-heart";
-    heart.textContent =
-      emojis[Math.floor(Math.random() * emojis.length)];
+const giftMessages = [
+    ["💗","Un regalo especial","Te regalo un montón de buenos deseos, sonrisas y momentos bonitos."],
+    ["🎀","Un pequeño deseo","Ojalá cada día encuentres algo que consiga hacerte feliz."],
+    ["💝","Un regalo invisible","Una colección infinita de corazones y cariño para ti."],
+    ["🌷","Una flor virtual","Para recordarte que las cosas bonitas también aparecen cuando menos las esperas."]
+];
 
-    heart.setAttribute("aria-label", "Attraper le cœur");
+function openGift(index) {
+    const gift = giftMessages[index];
+    showModal(gift[0],gift[1],gift[2]);
+}
 
-    const maxX = Math.max(0, game.clientWidth - 50);
-    const maxY = Math.max(0, game.clientHeight - 50);
+/* JUEGO ATRAPA CORAZONES */
 
-    heart.style.left = Math.random() * maxX + "px";
-    heart.style.top = Math.random() * maxY + "px";
+let score = 0;
+let time = 20;
+let gameInterval = null;
+let gameActive = false;
+let heartTimeout = null;
 
-    heart.addEventListener("click", function () {
-      if (!gameActive) return;
+function startHeartGame() {
+    if(gameActive) return;
 
-      score++;
-      $("score").textContent = score;
-
-      if (score >= 10) {
-        gameActive = false;
-        game.replaceChildren();
-
-        $("gameMessage").textContent =
-          "Bravo, mon amour ! Tu as réussi ! 🎉💖";
-
-        $("gameReward").classList.remove("hidden");
-        $("startGameBtn").textContent = "Rejouer 💕";
-
-        heartBurst();
-      } else {
-        $("gameMessage").textContent =
-          "Encore " + (10 - score) +
-          " cœur(s) à attraper ! Tu peux le faire ! 💗";
-
-        spawnGameHeart();
-      }
-    });
-
-    game.appendChild(heart);
-  }
-
-  $("startGameBtn").addEventListener("click", function () {
     score = 0;
+    time = 20;
     gameActive = true;
 
-    $("score").textContent = "0";
-    $("gameReward").classList.add("hidden");
+    document.getElementById('score').textContent = score;
+    document.getElementById('gameTime').textContent = "Tiempo: " + time + " segundos";
+    document.getElementById('gameInstruction').style.display = 'none';
+    document.getElementById('startGame').textContent = '¡Jugando! ❤️';
 
-    $("gameMessage").textContent =
-      "Attrape les cœurs un par un ! 💘";
+    const area = document.getElementById('heartGame');
+    area.innerHTML = '';
 
-    this.textContent = "Je joue ! 💗";
+    clearInterval(gameInterval);
+    clearTimeout(heartTimeout);
 
-    spawnGameHeart();
-  });
+    createGameHeart();
 
-  // MESSAGE FINAL ALÉATOIRE
-  const finalMessages = [
-    "Je t'aime plus que les mots ne peuvent le dire. ❤️",
-    "Un jour, j'espère pouvoir te serrer dans mes bras pour de vrai. 🫂",
-    "Merci d'être toi et de faire partie de ma vie. 💗",
-    "Joyeux trois mois, mon amour. Et vivement les prochains ! 💋",
-    "Même à des kilomètres, je t'envoie tout mon amour. 🌍💖",
-    "Si je pouvais être quelque part maintenant, ce serait près de toi. 💕",
-    "Tu es une personne précieuse pour moi. N'en doute jamais. 🥹💗"
-  ];
+    gameInterval = setInterval(() => {
+        time--;
+        document.getElementById('gameTime').textContent = "Tiempo: " + time + " segundos";
 
-  let previousFinal = -1;
+        if(time <= 0) {
+            endHeartGame(false);
+        }
+    },1000);
+}
 
-  $("finalBtn").addEventListener("click", function () {
-    let index;
+function createGameHeart() {
+    if(!gameActive) return;
 
-    do {
-      index = Math.floor(Math.random() * finalMessages.length);
-    } while (index === previousFinal);
+    const area = document.getElementById('heartGame');
+    const heart = document.createElement('button');
 
-    previousFinal = index;
+    heart.className = 'game-heart';
+    heart.textContent = ['❤️','💗','💖','💕','💘'][Math.floor(Math.random()*5)];
 
-    $("finalPhrase").textContent = finalMessages[index];
-    heartBurst();
-  });
+    const maxX = Math.max(0,area.clientWidth-45);
+    const maxY = Math.max(0,area.clientHeight-45);
 
-  console.log("La page romantique est prête ! 💗");
-});
+    heart.style.left = Math.random()*maxX + 'px';
+    heart.style.top = Math.random()*maxY + 'px';
+
+    heart.onclick = function() {
+        if(!gameActive) return;
+
+        score++;
+        document.getElementById('score').textContent = score;
+        heart.remove();
+        burst(5);
+
+        if(score >= 10) {
+            endHeartGame(true);
+        } else {
+            createGameHeart();
+        }
+    };
+
+    area.appendChild(heart);
+
+    heartTimeout = setTimeout(() => {
+        if(gameActive) {
+            heart.remove();
+            createGameHeart();
+        }
+    },1300);
+}
+
+function endHeartGame(won) {
+    gameActive = false;
+    clearInterval(gameInterval);
+    clearTimeout(heartTimeout);
+
+    document.getElementById('heartGame').innerHTML =
+        '<div style="padding:80px 15px;font-size:35px">' +
+        (won ? '🏆💗✨' : '💗🌷') +
+        '<p style="font-size:15px;margin-top:12px">' +
+        (won ? '¡Lo has conseguido! ¡Eres increíble!' : '¡Se acabó el tiempo! ¡Buen intento!') +
+        '</p></div>';
+
+    document.getElementById('startGame').textContent = 'Volver a jugar 🎮';
+
+    showModal(
+        won ? '🏆' : '🌸',
+        won ? '¡Has ganado!' : '¡Buen intento!',
+        won ? 'Has atrapado 10 corazones. Te has ganado una lluvia de cariño. 💗' :
+        'Has conseguido ' + score + ' corazones. ¡Puedes intentarlo de nuevo!'
+    );
+
+    if(won) burst(35);
+}
+
+/* JUEGO DE PREGUNTAS */
+
+const questions = [
+    {
+        q:"¿Qué crees que me gusta más?",
+        a:["Hablar contigo 💬","Dormir 😴","Comer 🍕"],
+        correct:0,
+        response:"¡Buena elección! Hablar contigo siempre es un buen plan. 💗"
+    },
+    {
+        q:"¿Qué prefiero regalarte?",
+        a:["Una sonrisa 😊","Una piedra 🪨","Un calcetín 🧦"],
+        correct:0,
+        response:"¡Exacto! Aunque también te mereces mil sonrisas. 🌷"
+    },
+    {
+        q:"¿Qué representa esta página?",
+        a:["Una tarea del colegio 📚","Un detalle para ti 💗","Una receta 🍰"],
+        correct:1,
+        response:"¡Correcto! Esta página está hecha especialmente para ti. 🎀"
+    },
+    {
+        q:"¿Qué me gustaría hacer contigo?",
+        a:["Crear recuerdos bonitos ✨","Discutir por nada 😅","Aburrirnos"],
+        correct:0,
+        response:"¡Eso es! Lo mejor es seguir creando momentos especiales. 💕"
+    }
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+
+function renderQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById('question').textContent =
+        (currentQuestion+1) + '. ' + q.q;
+
+    const options = document.getElementById('options');
+    options.innerHTML = '';
+
+    q.a.forEach((answer,index) => {
+        const button = document.createElement('button');
+        button.textContent = answer;
+        button.onclick = () => answerQuiz(index);
+        options.appendChild(button);
+    });
+
+    document.getElementById('quizResult').textContent = '';
+    document.getElementById('nextQuiz').style.display = 'none';
+}
+
+function answerQuiz(index) {
+    const q = questions[currentQuestion];
+    const options = document.getElementById('options');
+
+    if(options.dataset.answered === 'true') return;
+    options.dataset.answered = 'true';
+
+    if(index === q.correct) {
+        quizScore++;
+        document.getElementById('quizResult').textContent = q.response;
+        burst(8);
+    } else {
+        document.getElementById('quizResult').textContent =
+            "¡Jajaja! Buena respuesta, pero esta vez no era esa. 💗";
+    }
+
+    Array.from(options.children).forEach(button => {
+        button.disabled = true;
+        button.style.opacity = '.65';
+    });
+
+    const next = document.getElementById('nextQuiz');
+    next.style.display = 'inline-block';
+    next.textContent = currentQuestion === questions.length-1 ?
+        'Ver resultado 💝' : 'Siguiente pregunta ➜';
+}
+
+function nextQuestion() {
+    if(currentQuestion < questions.length-1) {
+        currentQuestion++;
+        document.getElementById('options').dataset.answered = 'false';
+        renderQuestion();
+    } else {
+        showModal(
+            '💗',
+            '¡Test terminado!',
+            'Has acertado ' + quizScore + ' de ' + questions.length +
+            ' preguntas. ¡Gracias por jugar! Lo importante es que sigamos conociéndonos. 🌷'
+        );
+
+        currentQuestion = 0;
+        quizScore = 0;
+        document.getElementById('options').dataset.answered = 'false';
+        renderQuestion();
+    }
+}
+
+document.getElementById('options').dataset.answered = 'false';
+
+/* JUEGO DE LAS PUERTAS */
+
+const doors = [
+    ["🌸","La puerta de los deseos","Deseo que tengas muchos días llenos de alegría y motivos para sonreír."],
+    ["💗","La puerta de los corazones","Te has ganado una colección de corazones virtuales. ¡Todos para ti!"],
+    ["✨","La puerta de la magia","La magia está en esos pequeños momentos que hacen especial la vida."]
+];
+
+let chosenDoors = [];
+
+function chooseDoor(index) {
+    if(chosenDoors.includes(index)) {
+        showModal('🎀','¡Ya has abierto esta puerta!','Prueba con otra puerta para descubrir una nueva sorpresa.');
+        return;
+    }
+
+    chosenDoors.push(index);
+
+    showModal(doors[index][0],doors[index][1],doors[index][2]);
+
+    if(chosenDoors.length === 3) {
+        setTimeout(() => {
+            showModal('🏆','¡Has abierto todas!','Has descubierto las tres sorpresas. ¡Espero que te hayan gustado! 💗');
+            chosenDoors = [];
+        },600);
+    }
+}
+
+/* ANIMACIONES DE EMOJIS */
+
+const floatingEmojis = ['💗','💕','💖','✨','🌸','💘','🦋','⭐','🎀'];
+
+function createFloating() {
+    const emoji = document.createElement('div');
+    emoji.className = 'floating';
+    emoji.textContent = floatingEmojis[
+        Math.floor(Math.random()*floatingEmojis.length)
+    ];
+
+    emoji.style.left = Math.random()*100 + 'vw';
+    emoji.style.fontSize = (15+Math.random()*20) + 'px';
+    emoji.style.animationDuration = (7+Math.random()*7) + 's';
+
+    document.body.appendChild(emoji);
+
+    setTimeout(() => emoji.remove(),15000);
+}
+
+setInterval(createFloating,650);
+
+/* EXPLOSIÓN DE CORAZONES */
+
+function burst(amount) {
+    const emojis = ['💗','💖','💕','✨','🌸','💘'];
+
+    for(let i=0;i<amount;i++) {
+        const element = document.createElement('div');
+        element.className = 'confetti';
+
+        element.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+
+        element.style.left = (10+Math.random()*80) + 'vw';
+        element.style.top = (35+Math.random()*45) + 'vh';
+        element.style.fontSize = (17+Math.random()*25) + 'px';
+        element.style.animationDuration = (1.2+Math.random()*1.5) + 's';
+
+        document.body.appendChild(element);
+
+        setTimeout(() => element.remove(),3000);
+    }
+}
+
+/* SORPRESA FINAL */
+
+const finalMessages = [
+    "Si pudiera elegir un pequeño detalle para regalarte, sería un motivo más para sonreír cada día. 💗",
+    "Espero que esta página se convierta en uno de esos pequeños recuerdos que te hacen sonreír. 🌷",
+    "No olvides nunca lo especial que puedes llegar a ser para las personas que te rodean. ✨",
+    "Y recuerda: esta sorpresa tiene una destinataria muy especial... tú. 🥺",
+    "Gracias por llegar hasta el final. ¡Te mando muchísimos corazones! 💕"
+];
+
+function finalSurprise() {
+    const message = finalMessages[
+        Math.floor(Math.random()*finalMessages.length)
+    ];
+
+    showModal('💝','Una última sorpresa...',message);
+    burst(45);
+}
+
 </script>
 
 </body>
 </html>
-```
